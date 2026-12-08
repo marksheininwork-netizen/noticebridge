@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help test NoticeBridge</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌉</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand"><a href="index.html" style="text-decoration:none;color:inherit"><span aria-hidden="true">🌉</span> NoticeBridge</a></div>
+      <nav class="nav"><a href="index.html">App</a><a href="#results-view" id="show-results">Results</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Step 0: welcome -->
+    <section id="step-start" class="card">
+      <h1 style="font-size:1.8rem">Help test NoticeBridge (5 minutes)</h1>
+      <p>You will read <strong>two short school notices</strong> and answer <strong>3 quick questions</strong> about each. One notice is shown the normal way, and one is shown as a NoticeBridge checklist. We time how long it takes, to see which way is easier.</p>
+      <ul>
+        <li>No names, emails or personal details are asked.</li>
+        <li>Answers are saved only on this device. The tester running the study writes down the totals.</li>
+        <li>You can stop at any time. There are no wrong people, only hard notices!</li>
+      </ul>
+      <div class="q">
+        <label for="role">I am a...</label>
+        <select id="role">
+          <option value="parent">Parent or guardian</option>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher or school staff</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="q">
+        <label for="homelang">Language I'm most comfortable reading</label>
+        <input type="text" id="homelang" placeholder="e.g. English, Spanish, Bengali">
+      </div>
+      <div class="q">
+        <label>How comfortable are you reading English?</label>
+        <div id="comfort" class="row" role="radiogroup">
+          <label class="choice"><input type="radio" name="comfort" value="1"> 1 (hard)</label>
+          <label class="choice"><input type="radio" name="comfort" value="2"> 2</label>
+          <label class="choice"><input type="radio" name="comfort" value="3" checked> 3</label>
+          <label class="choice"><input type="radio" name="comfort" value="4"> 4</label>
+          <label class="choice"><input type="radio" name="comfort" value="5"> 5 (easy)</label>
+        </div>
+      </div>
+      <button id="begin" class="btn primary" type="button">Start</button>
+    </section>
+
+    <!-- Step 1/2: a round -->
+    <section id="step-round" class="card" hidden>
+      <p class="muted small" id="round-label"></p>
+      <h2 id="round-title"></h2>
+      <div id="round-notice"></div>
+      <form id="round-form"></form>
+    </section>
+
+    <!-- Step 3: done -->
+    <section id="step-done" class="card" hidden>
+      <h2>Thank you! 🎉</h2>
+      <div class="q">
+        <label>Which way was easier for you?</label>
+        <label class="choice"><input type="radio" name="prefer" value="checklist"> The NoticeBridge checklist</label>
+        <label class="choice"><input type="radio" name="prefer" value="original"> The normal notice</label>
+        <label class="choice"><input type="radio" name="prefer" value="same"> About the same</label>
+      </div>
+      <div class="q">
+        <label for="comment">Anything confusing or missing? (optional)</label>
+        <input type="text" id="comment" placeholder="Your idea helps make it better">
+      </div>
+      <button id="save" class="btn primary" type="button">Save my answers</button>
+      <p id="saved-msg" class="muted small" hidden>Saved. You can hand the device to the next person.</p>
+      <div class="row"><button id="again" class="btn" type="button">Next person</button></div>
+    </section>
+
+    <!-- Results for the student running the study -->
+    <section id="results-view" class="card">
+      <h2>Study results (this device)</h2>
+      <p class="muted small">For the student running the test. Each row is one tester. “Correct” is out of 3 questions.</p>
+      <div id="results-summary"></div>
+      <div style="overflow-x:auto"><table id="results-table"></table></div>
+      <div class="row">
+        <button id="export" class="btn" type="button">⬇️ Download CSV</button>
+        <button id="wipe" class="btn ghost" type="button">Delete all results</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/extract.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/test.js"></script>
+</body>
+</html>

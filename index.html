@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoticeBridge: school notices made simple</title>
+  <meta name="description" content="Paste a school notice. Get a simple checklist of dates, costs and to-dos, then translate it or add it to your calendar. Free, private, runs in your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌉</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#notice">Skip to the notice box</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand"><span aria-hidden="true">🌉</span> NoticeBridge</div>
+      <nav class="nav">
+        <a href="#how">How it works</a>
+        <a href="test.html">Help us test</a>
+        <a href="https://github.com/marksheininwork-netizen/noticebridge">Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>School notices, made simple.</h1>
+      <p class="lead">Paste a letter from your child's school. NoticeBridge pulls out <strong>what to do</strong>, <strong>when</strong>, and <strong>how much it costs</strong>, then helps you translate it, hear it, or add it to your calendar.</p>
+      <p class="privacy"><span aria-hidden="true">🔒</span> Private: your notice never leaves this device. Nothing is uploaded or saved.</p>
+    </section>
+
+    <section class="card input-card" aria-labelledby="notice-label">
+      <label id="notice-label" for="notice" class="label">1. Paste the school notice (in English)</label>
+      <textarea id="notice" rows="10" placeholder="Copy the text of a school email, letter or flyer and paste it here..."></textarea>
+      <div class="samples">
+        <span class="muted">Or try an example:</span>
+        <div id="sample-buttons" class="chip-row"></div>
+      </div>
+      <div class="row">
+        <button id="go" class="btn primary" type="button">Make it simple</button>
+        <button id="clear" class="btn ghost" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <h2 class="label">2. What you need to know</h2>
+
+      <div id="summary" class="summary"></div>
+
+      <div class="card" id="timeline-card">
+        <h3>📅 Key dates</h3>
+        <ol id="timeline" class="timeline"></ol>
+      </div>
+
+      <div class="card">
+        <h3>✅ Checklist</h3>
+        <p class="muted small">Tap a box when it's done. Tap “Show original” to see the exact words from the school.</p>
+        <ul id="checklist" class="checklist"></ul>
+      </div>
+
+      <div class="card tools">
+        <h3>🧰 Use it</h3>
+        <div class="tool-row">
+          <label for="lang" class="small">Translate into</label>
+          <select id="lang"></select>
+          <button id="translate" class="btn" type="button">Translate checklist</button>
+        </div>
+        <div class="tool-row">
+          <button id="speak" class="btn" type="button">🔊 Read aloud</button>
+          <button id="calendar" class="btn" type="button">📆 Add dates to calendar</button>
+          <button id="copy" class="btn" type="button">📋 Copy checklist</button>
+          <button id="print" class="btn" type="button">🖨️ Print</button>
+        </div>
+        <p class="muted small">Translation opens Google Translate in a new tab with only the short checklist (not the whole notice). Machine translation can make mistakes, so check anything important with the school. You have a right to free interpretation at public schools.</p>
+      </div>
+
+      <div class="grid2">
+        <div class="card" id="glossary-card">
+          <h3>📖 School words</h3>
+          <dl id="glossary" class="glossary"></dl>
+        </div>
+        <div class="card" id="contacts-card">
+          <h3>📞 Who to contact</h3>
+          <ul id="contacts" class="plain-list"></ul>
+        </div>
+      </div>
+
+      <div class="card" id="reading-card">
+        <h3>📏 How hard is it to read?</h3>
+        <div id="reading"></div>
+      </div>
+
+      <div class="card feedback">
+        <h3>Was this helpful?</h3>
+        <div class="row" id="feedback-buttons">
+          <button class="btn" data-score="3" type="button">😀 Yes</button>
+          <button class="btn" data-score="2" type="button">😐 A little</button>
+          <button class="btn" data-score="1" type="button">🙁 No</button>
+        </div>
+        <p id="feedback-thanks" class="muted small" hidden>Thank you! Your answer is saved only on this device.</p>
+      </div>
+    </section>
+
+    <section id="how" class="card how">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Reads every sentence.</strong> It looks for dates (“Friday, March 6”, “10/1”, “tomorrow”), times, dollar amounts, and request words like <em>please, must, required, by</em>.</li>
+        <li><strong>Sorts each request</strong> into a type: sign, pay, send back, sign up, bring, come to school, schedule change, health, warnings, and free help.</li>
+        <li><strong>Rewrites hard phrases</strong> in plain words (“prior to” → “before”, “remit payment” → “pay”) and keeps the main part of long sentences.</li>
+        <li><strong>Explains school words</strong> like “permission slip” or “PTA”.</li>
+        <li><strong>Helps you act</strong>: translate the short checklist, listen to it, or put the dates in your phone calendar.</li>
+      </ol>
+      <p class="muted small">NoticeBridge is a student project for the Future Impact Challenge 2027 (Education, Growth &amp; Opportunity). It is a helper, not a replacement for the school: always check the original notice for anything important.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot muted small">
+    Made by a student. Free and open source. Your notices stay on your device.
+  </footer>
+
+  <script src="js/extract.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

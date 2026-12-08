@@ -1,0 +1,10 @@
+{
+  "name": "noticebridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn confusing school notices into a simple checklist parents can translate, hear, and add to their calendar.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "MIT"
+}
